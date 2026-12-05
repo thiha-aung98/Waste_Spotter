@@ -3,11 +3,13 @@
 An educational computer vision demo that uses a pretrained YOLOv8 model to detect objects in an uploaded image, draw bounding boxes, count detected classes, and show cautious sorting hints for a few COCO classes.
 
 ## What this project does
-
+- Provides a searchable 100-item sorting guide.
+- Lets users manually look up items the model misses by entering the item name and choosing its closest material or category.
 - Accepts JPG, JPEG, PNG, or WebP images in a small Streamlit web app.
 - Runs Ultralytics YOLOv8n object detection and displays confidence-filtered detections.
 - Counts detected object classes and gives example hints for containers and utensils, some food items, and books when those COCO classes are detected.
 - Includes a searchable 100-item general sorting guide. The guide is separate from object detection and gives broad advice that must be checked against local rules.
+- Includes a manual lookup for other items: enter a name and choose the closest material or category to see general guidance. The app does not identify material from the photo.
 
 This prototype does **not** identify material composition, cleanliness, or local recycling eligibility. A COCO `bottle` label does not mean an item is plastic or recyclable. Verify sorting decisions using local guidance. Model predictions may also be inaccurate.
 
@@ -17,21 +19,21 @@ Detection hints are only shown when YOLO detects a class included in the app's h
 
 Python 3.10 or later is recommended.
 
-```bash
-python -m venv .venv
-source .venv/bin/activate       # Windows: .venv\Scripts\activate
-python -m pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements.txt
 streamlit run app.py
-```
 
 On first run, Ultralytics downloads the `yolov8n.pt` pretrained model. An internet connection is needed for that initial download. The model file is not committed to this repository.
 
+In VS Code on macOS, after creating `.venv` and installing the requirements, choose **Terminal → Run Task… → Run Waste Spotter** to start the app.
+
 ## How to use
 
-1. Open the local Streamlit URL printed in the terminal.
-2. Upload a clear image with a few everyday objects.
-3. Adjust the confidence slider if you want to filter weaker detections.
-4. Review the annotated image, object counts, and limited sorting hints.
+1. Start the app with `streamlit run app.py`.
+2. Open the local URL shown in the terminal.
+3. Upload an image and review the detected objects and counts.
+4. Search the sorting guide, or manually enter an item YOLO missed and choose its closest category.
 
 ## Project notes
 
