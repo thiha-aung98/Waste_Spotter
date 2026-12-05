@@ -5,7 +5,7 @@ from collections import Counter
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
-from sorting_guide import SORTING_GUIDE
+from sorting_guide import GROUP_HINTS, SORTING_GUIDE
 
 MODEL_NAME = "yolov8n.pt"  # Ultralytics downloads weights on first run.
 SORTING_HINTS = {
