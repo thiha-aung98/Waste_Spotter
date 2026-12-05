@@ -107,3 +107,13 @@ if matches:
         st.markdown(f"**{item.title()}** · {details['group']}  \n{details['hint']}")
 else:
     st.info("No guide items match that search. Try a shorter word.")
+
+st.subheader("Look up another item manually")
+st.caption(
+    "For an object YOLO missed or an item outside the guide, type its name and choose "
+    "the closest material/category. The app cannot verify the material from your photo."
+)
+manual_item = st.text_input("Item name", placeholder="For example: snack wrapper")
+manual_group = st.selectbox("Closest material or category", list(GROUP_HINTS))
+if manual_item.strip():
+    st.markdown(f"**{manual_item.strip().title()}** · {manual_group}  \n{GROUP_HINTS[manual_group]}")
