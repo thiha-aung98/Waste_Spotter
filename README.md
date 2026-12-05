@@ -35,6 +35,8 @@ In VS Code on macOS, after creating `.venv` and installing the requirements, cho
 3. Upload an image and review the detected objects and counts.
 4. Search the sorting guide, or manually enter an item YOLO missed and choose its closest category.
 
+![Waste Spotter demo](demo.png)
+
 ## Project notes
 
 - **Purpose:** demonstrate how object detection can support a waste-awareness tool.
