@@ -6,9 +6,12 @@ An educational computer vision demo that uses a pretrained YOLOv8 model to detec
 
 - Accepts JPG, JPEG, PNG, or WebP images in a small Streamlit web app.
 - Runs Ultralytics YOLOv8n object detection and displays confidence-filtered detections.
-- Counts detected object classes and gives limited example hints for `bottle`, `cup`, and `wine glass`.
+- Counts detected object classes and gives example hints for containers and utensils, some food items, and books when those COCO classes are detected.
+- Includes a searchable 100-item general sorting guide. The guide is separate from object detection and gives broad advice that must be checked against local rules.
 
 This prototype does **not** identify material composition, cleanliness, or local recycling eligibility. A COCO `bottle` label does not mean an item is plastic or recyclable. Verify sorting decisions using local guidance. Model predictions may also be inaccurate.
+
+Detection hints are only shown when YOLO detects a class included in the app's hint list. The separate 100-item guide can be searched even for objects the model cannot detect. Adding a guide entry does not add a class to the model or improve detection accuracy.
 
 ## Run locally
 

@@ -5,12 +5,27 @@ from collections import Counter
 import streamlit as st
 from PIL import Image
 from ultralytics import YOLO
+from sorting_guide import SORTING_GUIDE
 
 MODEL_NAME = "yolov8n.pt"  # Ultralytics downloads weights on first run.
 SORTING_HINTS = {
-    "bottle": "Potential recyclable container — check its material and local rules.",
-    "cup": "Possible disposable cup — material and local rules need checking.",
-    "wine glass": "Glass-like item detected — check local glass recycling rules.",
+    "bottle": "Potential container — check whether it is glass or plastic and follow local recycling rules.",
+    "cup": "Cup detected — reusable cups should be kept; disposable cup materials vary, so check local rules.",
+    "wine glass": "Glass item detected — reuse if possible, or check local glass recycling rules.",
+    "bowl": "Bowl detected — usually reusable; if disposable, check its material and local rules.",
+    "fork": "Reusable utensil detected — wash and reuse. Disposable utensil materials vary.",
+    "knife": "Reusable utensil detected — wash and reuse. Disposable utensil materials vary.",
+    "spoon": "Reusable utensil detected — wash and reuse. Disposable utensil materials vary.",
+    "banana": "Food item detected — food scraps may be compostable where local services accept them.",
+    "apple": "Food item detected — food scraps may be compostable where local services accept them.",
+    "orange": "Food item detected — food scraps may be compostable where local services accept them.",
+    "broccoli": "Food item detected — food scraps may be compostable where local services accept them.",
+    "carrot": "Food item detected — food scraps may be compostable where local services accept them.",
+    "sandwich": "Food item detected — separate packaging; food scraps may be compostable where accepted locally.",
+    "pizza": "Food item detected — separate packaging; food scraps may be compostable where accepted locally.",
+    "donut": "Food item detected — separate packaging; food scraps may be compostable where accepted locally.",
+    "cake": "Food item detected — separate packaging; food scraps may be compostable where accepted locally.",
+    "book": "Book detected — consider reuse or donation; recycle only if local paper rules allow it.",
 }
 
 
@@ -69,7 +84,26 @@ if upload:
 
     st.caption(
         "Model: Ultralytics YOLOv8n pretrained on COCO. Predictions may be wrong; "
-        "sorting hints are examples, not authoritative recycling advice."
+        "sorting hints are examples, not authoritative recycling advice. The model must detect "
+        "an object before a hint can appear."
     )
 else:
     st.info("Upload an image to start. Avoid uploading private or sensitive photos.")
+
+st.divider()
+st.subheader(f"Sorting guide ({len(SORTING_GUIDE)} items)")
+st.caption(
+    "This guide is separate from YOLO detection: search any item below for general advice. "
+    "Local recycling rules differ, so confirm with your local service."
+)
+query = st.text_input("Search the sorting guide", placeholder="For example: glass jar")
+matches = {
+    item: details
+    for item, details in SORTING_GUIDE.items()
+    if query.lower().strip() in item.lower()
+}
+if matches:
+    for item, details in matches.items():
+        st.markdown(f"**{item.title()}** · {details['group']}  \n{details['hint']}")
+else:
+    st.info("No guide items match that search. Try a shorter word.")
